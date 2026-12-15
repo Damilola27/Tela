@@ -31,6 +31,12 @@ No API keys or accounts are needed.
 
 The app uses **MVVM**. **Views** (`Views/`) only display data and pass taps on. **ViewModels** (`ViewModels/`) hold the logic: `OrdersViewModel` loads, sorts, flags and updates orders, and `OrderFormViewModel` validates the form. The **data layer** (`Data/`) is an `OrderRepository` protocol with one real implementation, `FileOrderRepository`, which saves all orders as a JSON file in the app's private Application Support folder. ViewModels depend only on the protocol, so the tests use an in-memory `FakeOrderRepository`. The **models** (`Models/`) are `TailorOrder`, `OrderStatus` and `OrderError`, which has a user-friendly message for every error.
 
+## Large text
+
+Text uses SwiftUI built-in text styles, so it scales with Dynamic Type and wraps instead of being cut off. Tested at the largest accessibility size:
+
+<img src="Screenshots/large-list.png" width="250"> <img src="Screenshots/large-detail.png" width="250"> <img src="Screenshots/large-form.png" width="250">
+
 ## Tests
 
 There are 17 unit tests in `TelaTests/`, using Swift Testing. They cover form validation, status changes, due-soon and overdue logic, sorting, deleting, load and save failures, and saving to a real file and reading it back.
