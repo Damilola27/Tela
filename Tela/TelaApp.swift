@@ -1,17 +1,13 @@
-//
-//  TelaApp.swift
-//  Tela
-//
-//  Created by Nubeero on 15/12/2026.
-//
-
 import SwiftUI
 
 @main
 struct TelaApp: App {
+    // The one place where the real file repository is created and handed in.
+    @State private var ordersViewModel = OrdersViewModel(repository: FileOrderRepository())
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            OrderListView(viewModel: ordersViewModel)
         }
     }
 }
