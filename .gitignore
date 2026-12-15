@@ -1,0 +1,17 @@
+# Xcode user and build files
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Secrets: never commit these
+*.xcconfig
+.env
+Secrets.swift
+GoogleService-Info.plist
