@@ -12,7 +12,7 @@ struct FileOrderRepository: OrderRepository {
 
     func loadOrders() throws -> [TailorOrder] {
         // First launch: no file yet, so there are no orders.
-        guard FileManager.default.fileExists(atPath: fileURL.path()) else {
+        guard FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) else {
             return []
         }
         let data = try Data(contentsOf: fileURL)

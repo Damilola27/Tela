@@ -79,8 +79,8 @@ struct OrderFormViewModelTests {
     @Test func fileRepositoryKeepsOrdersAfterReload() throws {
         // Proves data survives: save with one repository, read back with a new one.
         let fileURL = FileManager.default.temporaryDirectory
-            .appending(path: "test-orders-\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: fileURL) }
+            .appending(path: "Tela Test \(UUID().uuidString)/orders.json")
+        defer { try? FileManager.default.removeItem(at: fileURL.deletingLastPathComponent()) }
         let order = TailorOrder(customerName: "Ada", style: "Kaftan", fabric: "Lace", price: 15000,
                                 deliveryDate: today, createdAt: today)
 
